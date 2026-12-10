@@ -1,0 +1,588 @@
+/* ============================================================
+   statistiques.css — Styles de la page Statistiques Admin SuperCAR
+   Analyse des marques les plus et moins essayées
+   ============================================================ */
+
+:root {
+    --accent: #ff6600;
+    --accent-light: rgba(255, 102, 0, 0.08);
+    --accent-mid: rgba(255, 102, 0, 0.15);
+    --dark: #111318;
+    --sidebar-w: 260px;
+    --text-muted: #8a8f9c;
+    --border: #e8eaed;
+    --surface: #ffffff;
+    --bg: #f5f6fa;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg);
+    font-family: 'DM Sans', sans-serif;
+    margin: 0;
+    color: var(--dark);
+}
+
+/* ── LAYOUT ── */
+.main-content {
+    margin-left: var(--sidebar-w);
+    padding: 36px 40px 60px;
+    min-height: 100vh;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.page-title {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--dark);
+    margin: 0 0 4px;
+    letter-spacing: -0.02em;
+}
+
+.page-subtitle {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    margin: 0;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.date-pill {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 0.78rem;
+    font-family: 'DM Mono', monospace;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.btn-stats-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: 10px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--dark);
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.btn-stats-action:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-light);
+}
+
+/* ── FILTRES ── */
+.filter-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 18px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.filter-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.filter-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-right: 4px;
+    letter-spacing: 0.05em;
+}
+
+.filter-pill {
+    padding: 6px 13px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-decoration: none;
+    background: var(--bg);
+    color: var(--dark);
+    border: 1px solid transparent;
+    transition: all 0.18s;
+}
+
+.filter-pill:hover {
+    background: #e9ecef;
+}
+
+.filter-pill.active {
+    background: var(--accent-mid);
+    color: var(--accent);
+    border-color: rgba(255, 102, 0, 0.25);
+}
+
+/* ── CARTES KPI STATS ── */
+.stat-kpi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px 24px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-kpi-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+}
+
+.stat-kpi-card.highlight-top {
+    border-left: 4px solid #16a34a;
+}
+
+.stat-kpi-card.highlight-flop {
+    border-left: 4px solid #dc2626;
+}
+
+.stat-kpi-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.stat-kpi-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--accent-light);
+    color: var(--accent);
+}
+
+.stat-kpi-icon.icon-green {
+    background: rgba(34, 197, 94, 0.1);
+    color: #16a34a;
+}
+
+.stat-kpi-icon.icon-red {
+    background: rgba(239, 68, 68, 0.1);
+    color: #dc2626;
+}
+
+.stat-kpi-icon.icon-blue {
+    background: rgba(37, 99, 235, 0.1);
+    color: #2563eb;
+}
+
+.stat-kpi-tag {
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 3px 9px;
+    border-radius: 20px;
+}
+
+.tag-green {
+    background: rgba(34, 197, 94, 0.12);
+    color: #15803d;
+}
+
+.tag-red {
+    background: rgba(239, 68, 68, 0.12);
+    color: #b91c1c;
+}
+
+.tag-orange {
+    background: var(--accent-light);
+    color: #c2410c;
+}
+
+.stat-kpi-val {
+    font-family: 'DM Mono', monospace;
+    font-size: 1.85rem;
+    font-weight: 700;
+    color: var(--dark);
+    line-height: 1.1;
+    margin-bottom: 4px;
+}
+
+.stat-kpi-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.stat-kpi-meta {
+    font-size: 0.78rem;
+    color: #6b7280;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* ── PANELS DUEL : TOP VS FLOP ── */
+.panel-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.panel-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+}
+
+.panel-title.title-top {
+    color: #16a34a;
+}
+
+.panel-title.title-flop {
+    color: #dc2626;
+}
+
+.panel-badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* ── LISTE DES MARQUES CLASSEES ── */
+.brand-rank-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 12px;
+    transition: all 0.2s ease;
+}
+
+.brand-rank-card:last-child {
+    margin-bottom: 0;
+}
+
+.brand-rank-card:hover {
+    border-color: rgba(255, 102, 0, 0.35);
+    background: #fff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+}
+
+.rank-row-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.brand-rank-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.badge-rank-num {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.95rem;
+    font-family: 'DM Mono', monospace;
+    flex-shrink: 0;
+}
+
+.badge-rank-1 {
+    background: #fef3c7;
+    color: #b45309;
+    border: 1px solid #fde68a;
+}
+
+.badge-rank-2 {
+    background: #f3f4f6;
+    color: #4b5563;
+    border: 1px solid #e5e7eb;
+}
+
+.badge-rank-3 {
+    background: #ffedd5;
+    color: #c2410c;
+    border: 1px solid #fed7aa;
+}
+
+.badge-rank-flop {
+    background: #fee2e2;
+    color: #dc2626;
+    border: 1px solid #fecaca;
+}
+
+.brand-title-wrap h4 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--dark);
+}
+
+.brand-model-star {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+.brand-rank-right {
+    text-align: right;
+}
+
+.brand-total-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--dark);
+    line-height: 1;
+}
+
+.brand-total-pct {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-top: 3px;
+}
+
+.progress-split {
+    width: 100%;
+    height: 8px;
+    background: #e5e7eb;
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 8px;
+    display: flex;
+}
+
+.prog-confirme {
+    background: #16a34a;
+}
+
+.prog-attente {
+    background: #f59e0b;
+}
+
+.prog-refuse {
+    background: #ef4444;
+}
+
+.prog-bar-single {
+    height: 100%;
+    border-radius: 6px;
+    transition: width 0.3s;
+}
+
+.rank-details-pills {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.74rem;
+    color: #6b7280;
+    flex-wrap: wrap;
+}
+
+.rank-pill-stat {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.dot-sm {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+/* ── RECOMMANDATION ACTIONABLE (FLOP) ── */
+.recommandation-box {
+    margin-top: 10px;
+    background: rgba(239, 68, 68, 0.05);
+    border: 1px dashed rgba(239, 68, 68, 0.3);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 0.75rem;
+    color: #991b1b;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.recommandation-box i {
+    font-size: 16px;
+    flex-shrink: 0;
+}
+
+/* ── TABLE COMPARATIVE DES MARQUES ── */
+.table-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    margin-top: 24px;
+}
+
+.table-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.table-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+}
+
+.stats-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.stats-table th {
+    background: var(--bg);
+    color: var(--text-muted);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+}
+
+.stats-table th:first-child {
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
+}
+
+.stats-table th:last-child {
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
+}
+
+.stats-table td {
+    padding: 14px 14px;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.85rem;
+    vertical-align: middle;
+}
+
+.stats-table tbody tr:hover {
+    background: rgba(255, 102, 0, 0.02);
+}
+
+.brand-cell-name {
+    font-weight: 700;
+    color: var(--dark);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.badge-perf {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+}
+
+.badge-perf-forte {
+    background: rgba(34, 197, 94, 0.12);
+    color: #15803d;
+}
+
+.badge-perf-moyenne {
+    background: rgba(37, 99, 235, 0.12);
+    color: #1d4ed8;
+}
+
+.badge-perf-faible {
+    background: rgba(234, 88, 12, 0.12);
+    color: #c2410c;
+}
+
+.badge-perf-nulle {
+    background: rgba(107, 114, 128, 0.12);
+    color: #4b5563;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 991.98px) {
+    .main-content {
+        margin-left: 0;
+        padding: 80px 20px 40px;
+    }
+}

@@ -1,0 +1,118 @@
+/* ============================================================
+   admin-responsive.css — Menu burger + responsive commun
+   aux pages Admin (partagé par toutes les pages de gestion)
+   ============================================================ */
+
+/* ── BURGER (mobile, CSS pur via checkbox — aucune dépendance JS) ── */
+.nav-toggle-checkbox {
+    display: none;
+}
+
+.nav-toggle-btn {
+    display: none;
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    z-index: 1001;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--dark, #111318);
+    color: #fff;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+}
+
+.nav-toggle-btn i {
+    font-size: 22px;
+}
+
+/* ── FOCUS VISIBLES (clavier, cohérent sur toutes les pages) ── */
+a:focus-visible,
+button:focus-visible,
+.nav-toggle-btn:focus-visible,
+.btn:focus-visible,
+.form-control:focus-visible,
+.form-select:focus-visible {
+    outline: 3px solid var(--accent, #ff6600);
+    outline-offset: 2px;
+}
+
+/* ── ANIMATIONS : respect des préférences utilisateur ── */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ── RESPONSIVE < 768px : sidebar off-canvas ── */
+@media (max-width: 767.98px) {
+    .sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.25s ease-out;
+        z-index: 1000;
+    }
+
+    .nav-toggle-checkbox:checked ~ .sidebar {
+        transform: translateX(0);
+        box-shadow: 0 0 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .nav-toggle-btn {
+        display: flex;
+    }
+
+    .main-content {
+        margin-left: 0 !important;
+        padding-top: 76px !important; /* laisse la place au burger */
+    }
+
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    /* Les tables larges défilent dans leur carte au lieu de casser la page */
+    .table-card,
+    .card-table,
+    .table-container,
+    .section-card,
+    .card-custom,
+    .form-card,
+    .add-form-card {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* Colonnes fixes des modals : empilées sur mobile (lisibilité) */
+    .modal-body .row > [class*="col-"] {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+
+    .modal-dialog {
+        margin: 0.5rem;
+    }
+}
+
+/* ── Touches ≥ 44px sur les petites surfaces ── */
+@media (max-width: 767.98px) {
+    .btn-action,
+    .btn-sm,
+    .btn {
+        min-height: 44px;
+    }
+
+    .form-control,
+    .form-select {
+        min-height: 44px;
+    }
+}

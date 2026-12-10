@@ -1,0 +1,579 @@
+/* ========================================
+RESET & GLOBAL
+======================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: 'Montserrat', sans-serif;
+  background-color: #f5f5f5;
+  color: #333;
+  overflow-x: hidden;
+  padding-top: 80px;
+}
+
+/* ========================================
+HEADER (OPTIMISÃ‰ MOBILE)
+======================================== */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 5% !important;
+  background-color: #000 !important;
+  color: white;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  width: 100%;
+  height: 80px;
+  transition: height 0.3s ease;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.logo-image {
+  height: 60px !important;
+  width: auto;
+}
+.logo-text {
+  font-size: 28px !important;
+  font-weight: 700;
+  color: #ff6600;
+  letter-spacing: 1px;
+  transform: translateX(-15px);
+}
+.header .nav {
+  display: flex;
+  gap: 25px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.nav-item a {
+  color: white !important;
+  text-decoration: none;
+  text-transform: uppercase;
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.3s;
+  white-space: nowrap;
+}
+.nav:not(.anime-nav) .nav-item a:hover {
+  color: #ff6600 !important;
+}
+.nav:not(.anime-nav) .nav-item:hover {
+  color: #ff6600;
+}
+
+/* BOUTON HAMBURGER (CACHÃ‰ SUR PC) */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 28px;
+  height: 21px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  z-index: 1001;
+}
+.hamburger span {
+  display: block;
+  width: 100%;
+  height: 3px;
+  background-color: #ffffff;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+/* SECTION UTILISATEUR DANS LE NAV */
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-left: 1px solid #444;
+  padding-left: 20px;
+  margin-left: 10px;
+  flex-wrap: nowrap;
+}
+.welcome-text {
+  font-size: 13px;
+  font-weight: 600;
+  color: #ff6600;
+}
+
+/* ========================================
+SLIDE
+======================================== */
+.slide {
+  width: 100%;
+  min-height: 110vh;
+  overflow: hidden;
+  position: relative;
+  background-color: #f5f5f5;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ========================================
+CAROUSEL
+======================================== */
+.carousel-container {
+  position: relative;
+  height: 500px;
+  min-height: 50vh;
+  overflow: hidden;
+  animation: fadeInUp 0.8s ease-out 0.3s both;
+}
+.carousel-item {
+  height: 500px;
+  min-height: 50vh;
+  background-size: cover;
+  background-position: center;
+}
+.carousel-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+}
+.carousel-content {
+  max-width: 60%;
+  padding: 0 70px;
+  color: white;
+  animation: slideInLeft 0.8s ease-out 0.5s both;
+}
+.carousel-title {
+  font-size: 60px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  line-height: 1.2;
+  opacity: 0;
+  animation: fadeInUp 0.6s ease-out 0.7s both;
+}
+.carousel-subtitle {
+  font-size: 20px;
+  font-weight: 300;
+  margin-bottom: 30px;
+  line-height: 1.5;
+  opacity: 0;
+  animation: fadeInUp 0.6s ease-out 0.8s both;
+}
+.cta-button {
+  display: inline-block;
+  padding: 15px 30px;
+  background-color: #ff6600;
+  color: white;
+  font-size: 16px;
+  font-weight: 500;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  opacity: 0;
+  animation: fadeInUp 0.6s ease-out 0.9s both;
+  position: relative;
+  overflow: hidden;
+}
+.cta-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+.cta-button:hover::before {
+  left: 100%;
+}
+.cta-button:hover {
+  background-color: #e55a00;
+  color: white;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(255, 102, 0, 0.3);
+}
+
+/* ========================================
+BRANDS
+======================================== */
+.brands {
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+  padding: 20px 0;
+  background-color: #f8f9fa;
+  animation: fadeIn 0.8s ease-out 1s both;
+  flex-wrap: wrap;
+}
+.brand {
+  font-size: 24px;
+  font-weight: 700;
+  color: #000;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  position: relative;
+  padding: 10px 0;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+.brand:nth-child(1) { animation-delay: 1.1s; }
+.brand:nth-child(2) { animation-delay: 1.2s; }
+.brand:nth-child(3) { animation-delay: 1.3s; }
+.brand::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #ff6600;
+  transition: width 0.3s ease;
+}
+.brand:hover::after {
+  width: 100%;
+}
+.brand:hover {
+  color: #ff6600;
+  transition: color 0.3s ease;
+}
+
+/* ========================================
+FEATURES
+======================================== */
+.features {
+  display: flex;
+  justify-content: space-between;
+  padding: 40px 70px;
+  background-color: white;
+  flex-grow: 1;
+  animation: fadeIn 0.8s ease-out 1.1s both;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.feature {
+  text-align: center;
+  flex: 1 1 280px;
+  background-color: #f8f9fa;
+  padding: 30px 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: all 0.4s ease;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+.feature:nth-child(1) { animation-delay: 1.2s; }
+.feature:nth-child(2) { animation-delay: 1.3s; }
+.feature:nth-child(3) { animation-delay: 1.4s; }
+.feature:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+}
+.feature-icon {
+  font-size: 48px;
+  color: #ff6600;
+  margin-bottom: 15px;
+  transition: transform 0.3s ease;
+}
+.feature:hover .feature-icon {
+  transform: scale(1.1) rotate(5deg);
+}
+.feature-title {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #000;
+  transition: color 0.3s ease;
+}
+.feature:hover .feature-title {
+  color: #ff6600;
+}
+.feature-desc {
+  font-size: 16px;
+  color: #666;
+  line-height: 1.4;
+}
+
+/* ========================================
+FOOTER
+======================================== */
+.footer {
+  padding: 20px 70px;
+  background-color: #111;
+  color: #ddd;
+  text-align: center;
+  font-size: 14px;
+  border-top: 4px solid #ff6600;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1rem;
+  align-items: center;
+}
+.footer a {
+  color: #ff6600;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.footer a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+/* ========================================
+CAROUSEL INDICATORS & CONTROLS (OPTIMISÃ‰S)
+======================================== */
+.carousel-indicators button {
+  background-color: #ff6600;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin: 0 5px;
+}
+.carousel-indicators [data-bs-target] {
+  transition: transform 0.3s ease;
+}
+.carousel-indicators [data-bs-target]:hover {
+  transform: scale(1.2);
+}
+
+.carousel-control-prev,
+.carousel-control-next {
+  width: 50px;
+  height: 50px;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(255, 102, 0, 0.75);
+  border-radius: 50%;
+  opacity: 0;
+  transition: all 0.3s ease;
+  z-index: 10;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  backdrop-filter: blur(2px);
+}
+.carousel-control-prev {
+  left: 20px;
+}
+.carousel-control-next {
+  right: 20px;
+}
+.carousel-control-prev:hover,
+.carousel-control-next:hover {
+  background-color: #ff6600;
+  opacity: 1;
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: 0 6px 16px rgba(255, 102, 0, 0.4);
+}
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+  width: 20px;
+  height: 20px;
+  filter: invert(1) brightness(2);
+}
+.carousel-container:hover .carousel-control-prev,
+.carousel-container:hover .carousel-control-next {
+  opacity: 1;
+}
+
+/* ========================================
+ANIMATIONS
+======================================== */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes pageLoad {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.content-wrapper {
+  animation: pageLoad 0.5s ease-out;
+}
+
+/* ========================================
+RESPONSIVE OPTIMISÃ‰ (HEADER HAMBURGER CORRIGÃ‰)
+======================================== */
+@media (max-width: 992px) {
+  .carousel-content {
+    max-width: 75%;
+    padding: 0 60px;
+  }
+  .carousel-title {
+    font-size: 48px;
+  }
+  .features {
+    padding: 40px 50px;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    padding-top: 80px;
+  }
+  .header {
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    height: 80px !important;
+    padding: 10px 5% !important;
+  }
+  
+  /* Activation du bouton Hamburger */
+  .hamburger {
+    display: flex !important;
+  }
+
+  /* Cache le menu par dÃ©faut sur mobile */
+  .header .nav {
+    display: none;
+    position: absolute;
+    top: 80px;
+    left: 0;
+    width: 100%;
+    background-color: #000000;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 20px 0;
+    gap: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.8);
+    z-index: 999;
+  }
+
+  /* CORRECTION CLEF : FORCE L'AFFICHAGE LORS DU CLIC */
+  .header .nav.active {
+    display: flex !important;
+  }
+
+  .nav-item a {
+    font-size: 15px;
+  }
+
+  .user-info {
+    border-left: none;
+    padding-left: 0;
+    margin-left: 0;
+    justify-content: center;
+    width: 100%;
+  }
+
+  /* Ajustements du Carrousel */
+  .carousel-container, .carousel-item {
+    height: 400px;
+    min-height: 45vh;
+  }
+  .carousel-content {
+    max-width: 90%;
+    padding: 0 40px;
+  }
+  .carousel-title {
+    font-size: 36px;
+  }
+  .carousel-subtitle {
+    font-size: 16px;
+  }
+  .carousel-control-prev,
+  .carousel-control-next {
+    width: 40px;
+    height: 40px;
+    opacity: 1;
+  }
+  .carousel-control-prev {
+    left: 10px;
+  }
+  .carousel-control-next {
+    right: 10px;
+  }
+  .brands {
+    gap: 30px;
+  }
+  .features {
+    padding: 30px 20px;
+  }
+  .footer {
+    padding: 20px 30px;
+  }
+}
+
+@media (max-width: 576px) {
+  .logo-text {
+    font-size: 22px !important;
+  }
+  .logo-image {
+    height: 45px !important;
+  }
+  .carousel-container, .carousel-item {
+    height: 320px;
+    min-height: 40vh;
+  }
+  .carousel-content {
+    padding: 0 25px;
+    text-align: center;
+    animation: fadeInUp 0.8s ease-out 0.5s both;
+  }
+  .carousel-title {
+    font-size: 28px;
+    margin-bottom: 15px;
+  }
+  .carousel-subtitle {
+    font-size: 14px;
+    margin-bottom: 20px;
+  }
+  .cta-button {
+    padding: 10px 20px;
+    font-size: 13px;
+  }
+  .carousel-control-prev,
+  .carousel-control-next {
+    width: 36px;
+    height: 36px;
+    opacity: 1;
+  }
+  .carousel-control-prev {
+    left: 8px;
+    right: auto;
+  }
+  .carousel-control-next {
+    right: 8px;
+    left: auto;
+  }
+  .brand {
+    font-size: 20px;
+  }
+}

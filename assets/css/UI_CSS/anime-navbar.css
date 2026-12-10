@@ -1,0 +1,384 @@
+/* Navigation animée SuperCar : pastille mobile fluide, précise et élégante */
+.header .anime-nav {
+    --nav-accent: #ff6600;
+    --nav-accent-glow: rgba(255, 102, 0, 0.45);
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 4px;
+    padding: 4px;
+    min-height: 48px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 999px;
+    background: rgba(12, 12, 12, 0.88);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+.header .anime-nav .nav-item {
+    position: relative;
+    z-index: 2 !important;
+    display: inline-flex;
+    align-items: center;
+    color: #ffffff !important;
+}
+
+.header .anime-nav .nav-item:hover {
+    color: #ffffff !important;
+}
+
+.header .anime-nav .nav-item > a,
+.header .anime-nav .nav-item > a:visited {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    color: rgba(255, 255, 255, 0.9) !important;
+    -webkit-text-fill-color: rgba(255, 255, 255, 0.9) !important;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    text-decoration: none !important;
+    white-space: nowrap;
+    transition: color 0.2s ease, text-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.header .anime-nav .nav-item > a .material-icons {
+    font-size: 18px;
+    color: inherit !important;
+    -webkit-text-fill-color: inherit !important;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle;
+}
+
+/* ÉTAT ACTIF OU SURVOLÉ DANS LA PASTILLE : TEXTE BLANC NET ET TRÈS LISIBLE */
+.header .anime-nav .nav-item > a:hover,
+.header .anime-nav .nav-item > a:focus,
+.header .anime-nav .nav-item > a:focus-visible,
+.header .anime-nav .nav-item > a[aria-current="page"],
+.header .anime-nav .nav-item > a.nav-pill-active {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45) !important;
+    outline: none !important;
+}
+
+.header .anime-nav .nav-item > a:hover .material-icons,
+.header .anime-nav .nav-item > a:focus .material-icons,
+.header .anime-nav .nav-item > a[aria-current="page"] .material-icons,
+.header .anime-nav .nav-item > a.nav-pill-active .material-icons {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Pastille animée fluide - positionnée avec précision absolue par JS */
+.header .anime-nav-indicator {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    left: 0;
+    margin: 0;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #ff7a18, #ff5500);
+    box-shadow: 0 4px 16px rgba(255, 102, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    transition: transform 0.32s cubic-bezier(0.2, 0.9, 0.3, 1.15), width 0.25s ease, height 0.25s ease, opacity 0.2s ease;
+    pointer-events: none;
+    opacity: 0;
+}
+
+/* SECTION UTILISATEUR */
+.header .anime-nav .user-info {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 3px 6px 3px 12px;
+    color: #fff;
+    border-left: 1px solid rgba(255, 255, 255, 0.2);
+    margin-left: 6px;
+    flex-shrink: 0;
+}
+
+.header .anime-nav .user-info a {
+    text-decoration: none !important;
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.header .anime-nav .user-info a:hover {
+    opacity: 0.9;
+}
+
+.header .anime-nav .user-info .welcome-text {
+    color: #ff6600 !important;
+    -webkit-text-fill-color: #ff6600 !important;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+}
+
+.header .anime-nav .user-info a[href*="logout"] {
+    background: rgba(255, 255, 255, 0.15) !important;
+    padding: 5px 12px !important;
+    border-radius: 999px !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    transition: background 0.2s ease, color 0.2s ease !important;
+}
+
+.header .anime-nav .user-info a[href*="logout"]:hover {
+    background: #ff4d4d !important;
+    color: #ffffff !important;
+}
+
+/* Masquer le burger sur desktop (> 992px) */
+@media (min-width: 993px) {
+    .header .hamburger {
+        display: none !important;
+    }
+}
+
+/* AJUSTEMENT ÉCRANS MOYENS (993px - 1180px) : maintien du nav horizontal sans débordement */
+@media (min-width: 993px) and (max-width: 1180px) {
+    .header .anime-nav {
+        gap: 2px;
+        padding: 3px 6px;
+    }
+    .header .anime-nav .nav-item > a {
+        padding: 6px 10px;
+        font-size: 11.5px;
+        gap: 5px;
+        letter-spacing: 0.2px;
+    }
+    .header .anime-nav .nav-item > a .material-icons {
+        font-size: 16px;
+    }
+    .header .anime-nav .user-info {
+        padding-left: 8px;
+        margin-left: 4px;
+        gap: 4px;
+    }
+    .header .anime-nav .user-info .welcome-text {
+        font-size: 11px;
+    }
+}
+
+/* ============================================================
+   RESPONSIVE MOBILE & TABLETTE (<= 992px)
+   Menu burger fonctionnel et panneau déroulant propre SuperCAR
+   ============================================================ */
+@media (max-width: 992px) {
+    /* 0. En-tête mobile garanti fixe, 80px, logo à gauche et burger à droite */
+    .header {
+        height: 80px !important;
+        padding: 10px 5% !important;
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        flex-direction: row !important;
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        width: 100% !important;
+        z-index: 1000 !important;
+        box-sizing: border-box !important;
+    }
+
+    /* 1. Affichage forcé du bouton Hamburger sur tout écran <= 992px */
+    .header .hamburger {
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        width: 44px !important;
+        height: 44px !important;
+        padding: 11px 7px !important;
+        background: transparent !important;
+        border: none !important;
+        cursor: pointer !important;
+        z-index: 10001 !important;
+        position: relative !important;
+        pointer-events: auto !important;
+        touch-action: manipulation !important;
+        -webkit-tap-highlight-color: transparent !important;
+        box-sizing: border-box !important;
+    }
+
+    .header .hamburger span {
+        display: block !important;
+        width: 100% !important;
+        height: 3px !important;
+        background-color: #ffffff !important;
+        border-radius: 3px !important;
+        pointer-events: none !important;
+        transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), 
+                    opacity 0.2s ease, 
+                    background-color 0.3s ease !important;
+        transform-origin: center !important;
+    }
+
+    /* 2. Transformation animée du burger en croix 'X' */
+    .header .hamburger.active span:nth-child(1),
+    .header .hamburger.is-active span:nth-child(1) {
+        transform: translateY(9.5px) rotate(45deg) !important;
+        background-color: #ff6600 !important;
+    }
+
+    .header .hamburger.active span:nth-child(2),
+    .header .hamburger.is-active span:nth-child(2) {
+        opacity: 0 !important;
+        transform: scaleX(0) !important;
+    }
+
+    .header .hamburger.active span:nth-child(3),
+    .header .hamburger.is-active span:nth-child(3) {
+        transform: translateY(-9.5px) rotate(-45deg) !important;
+        background-color: #ff6600 !important;
+    }
+
+    /* 3. Le menu nav (avec ou sans .anime-nav) est CACHÉ par défaut */
+    .header .nav,
+    .header .anime-nav {
+        display: none !important;
+        position: fixed !important;
+        top: 80px !important;
+        left: 0 !important;
+        right: 0 !important;
+        width: 100% !important;
+        max-height: calc(100vh - 80px) !important;
+        overflow-y: auto !important;
+        background: rgba(12, 12, 12, 0.98) !important;
+        backdrop-filter: blur(18px) !important;
+        -webkit-backdrop-filter: blur(18px) !important;
+        border: none !important;
+        border-bottom: 3px solid #ff6600 !important;
+        border-radius: 0 0 16px 16px !important;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.85) !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        padding: 16px 20px 24px !important;
+        gap: 8px !important;
+        z-index: 10000 !important;
+        margin: 0 !important;
+        box-sizing: border-box !important;
+    }
+
+    /* 4. Le menu s'affiche quand il a la classe .active */
+    .header .nav.active,
+    .header .anime-nav.active {
+        display: flex !important;
+        animation: navSlideDown 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
+    }
+
+    @keyframes navSlideDown {
+        from {
+            opacity: 0;
+            transform: translateY(-8px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* 5. Cacher la pastille indicatrice sur mobile */
+    .header .anime-nav-indicator,
+    .header .anime-nav .anime-nav-indicator {
+        display: none !important;
+        opacity: 0 !important;
+        visibility: hidden !important;
+    }
+
+    /* 6. Liens de navigation dans le menu mobile */
+    .header .nav .nav-item,
+    .header .anime-nav .nav-item {
+        width: 100% !important;
+        display: block !important;
+    }
+
+    .header .nav .nav-item > a,
+    .header .anime-nav .nav-item > a {
+        width: 100% !important;
+        border-radius: 10px !important;
+        display: flex !important;
+        justify-content: flex-start !important;
+        align-items: center !important;
+        gap: 12px !important;
+        padding: 12px 16px !important;
+        font-size: 14px !important;
+        color: rgba(255, 255, 255, 0.9) !important;
+        -webkit-text-fill-color: rgba(255, 255, 255, 0.9) !important;
+        background: rgba(255, 255, 255, 0.05) !important;
+        text-decoration: none !important;
+        transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease !important;
+    }
+
+    .header .nav .nav-item > a:hover,
+    .header .nav .nav-item > a:focus,
+    .header .nav .nav-item > a.nav-pill-active,
+    .header .nav .nav-item > a[aria-current="page"],
+    .header .anime-nav .nav-item > a:hover,
+    .header .anime-nav .nav-item > a:focus,
+    .header .anime-nav .nav-item > a.nav-pill-active,
+    .header .anime-nav .nav-item > a[aria-current="page"] {
+        background: #ff6600 !important;
+        color: #ffffff !important;
+        -webkit-text-fill-color: #ffffff !important;
+        transform: translateX(4px) !important;
+    }
+
+    .header .nav .nav-item > a .material-icons,
+    .header .anime-nav .nav-item > a .material-icons {
+        font-size: 20px !important;
+        color: inherit !important;
+        -webkit-text-fill-color: inherit !important;
+    }
+
+    /* 7. Section utilisateur mobile */
+    .header .nav .user-info,
+    .header .anime-nav .user-info {
+        border-left: none !important;
+        border-top: 1px solid rgba(255, 255, 255, 0.15) !important;
+        margin-left: 0 !important;
+        margin-top: 10px !important;
+        padding-top: 14px !important;
+        padding-left: 6px !important;
+        padding-right: 6px !important;
+        justify-content: space-between !important;
+        width: 100% !important;
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+    }
+
+    .header .nav .user-info a,
+    .header .anime-nav .user-info a {
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 6px !important;
+    }
+}
+
+@media (max-width: 576px) {
+    .header .logo-text {
+        font-size: 22px !important;
+    }
+    .header .logo-image {
+        height: 44px !important;
+    }
+}

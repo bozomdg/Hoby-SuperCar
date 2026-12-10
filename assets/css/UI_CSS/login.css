@@ -1,0 +1,479 @@
+/* ========================================
+RESET & GLOBAL
+======================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  background-color: #f5f5f5;
+  color: #333;
+  overflow-x: hidden;
+  padding-top: 80px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ========================================
+VIDEO DE FOND
+======================================== */
+#bg-video {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  object-position: center center;
+  z-index: -1;
+}
+
+/* ========================================
+HEADER (OPTIMISÉ MOBILE)
+======================================== */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 5% !important;
+  background-color: #000 !important;
+  color: white;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  width: 100%;
+  height: 80px;
+  transition: height 0.3s ease;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.logo-image {
+  height: 60px !important;
+  width: auto;
+}
+
+.logo-text {
+  font-size: 28px !important;
+  font-weight: 700;
+  color: #ff6600;
+  letter-spacing: 1px;
+  transform: translateX(-15px);
+}
+
+.nav {
+  display: flex;
+  gap: 25px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.nav-item {
+  font-size: 14px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+}
+
+.nav-item a {
+  color: white !important;
+  text-decoration: none;
+  text-transform: uppercase;
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.3s;
+  white-space: nowrap;
+}
+
+.nav-item a:hover {
+  color: #ff6600 !important;
+}
+
+.nav-item:hover {
+  color: #ff6600;
+}
+
+/* BOUTON HAMBURGER (CACHÉ SUR PC) */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 28px;
+  height: 21px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  z-index: 1001;
+}
+
+.hamburger span {
+  display: block;
+  width: 100%;
+  height: 3px;
+  background-color: #ffffff;
+  border-radius: 2px;
+}
+
+/* SECTION UTILISATEUR DANS LE NAV */
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-left: 1px solid #444;
+  padding-left: 20px;
+  margin-left: 10px;
+  flex-wrap: nowrap;
+}
+
+.welcome-text {
+  font-size: 13px;
+  font-weight: 600;
+  color: #ff6600;
+}
+
+/* ========================================
+LOGIN MAIN
+======================================== */
+.login-main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    animation: fadeIn 1s ease-out 0.3s both;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.login-horizontal {
+    display: flex;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    width: 900px;
+    max-width: 90%;
+    min-height: 500px;
+    overflow: hidden;
+    animation: scaleUp 0.8s ease-out 0.5s both;
+}
+
+@keyframes scaleUp {
+    from {
+        opacity: 0;
+        transform: scale(0.95) translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.login-info {
+    flex: 1;
+    background: linear-gradient(135deg, #000 0%, #222 100%);
+    padding: 40px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.login-info::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: #ff6600;
+}
+
+.login-info h2 {
+    font-size: 28px;
+    color: #ff6600;
+    margin-bottom: 20px;
+}
+
+.login-info p {
+    color: #aaa;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+.features-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.feature-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.feature-item i {
+    color: #ff6600;
+    font-size: 20px;
+    transition: transform 0.3s ease;
+}
+
+.feature-item:hover i {
+    transform: scale(1.2) rotate(5deg);
+}
+
+.login-form {
+    flex: 1;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.login-form h3 {
+    font-size: 24px;
+    color: #000;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #333;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 14px;
+    border: 2px solid #e0e0e0;
+    border-radius: 6px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #ff6600;
+    box-shadow: 0 0 0 3px rgba(255, 102, 0, 0.1);
+}
+
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 20px 0;
+}
+
+.remember {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.remember input {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+    accent-color: #ff6600;
+}
+
+.forgot-link {
+    color: #ff6600;
+    text-decoration: none;
+    font-size: 14px;
+    position: relative;
+}
+
+.btn-login {
+    width: 100%;
+    padding: 16px;
+    background: #ff6600;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-login:hover {
+    background: #e55a00;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(255, 102, 0, 0.3);
+}
+
+.register-link {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+.register-link a {
+    color: #ff6600;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* ========================================
+ALERTS
+======================================== */
+.alert {
+    padding: 12px 20px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.alert-error {
+    background-color: #ffebee;
+    color: #c62828;
+    border: 1px solid #ef9a9a;
+}
+.alert-success {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+    border: 1px solid #a5d6a7;
+}
+
+/* ========================================
+FOOTER
+======================================== */
+.footer {
+  padding: 20px 70px;
+  background-color: #111;
+  color: #ddd;
+  text-align: center;
+  font-size: 14px;
+  border-top: 4px solid #ff6600;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  margin-top: auto;
+}
+
+.footer a {
+  color: #ff6600;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.footer a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+/* ========================================
+RESPONSIVE OPTIMISÉ (HEADER HAMBURGER CORRIGÉ)
+======================================== */
+@media (max-width: 768px) {
+  body {
+    padding-top: 80px;
+  }
+  .header {
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    height: 80px !important;
+    padding: 10px 5% !important;
+  }
+  
+  /* Activation du bouton Hamburger */
+  .hamburger {
+    display: flex !important;
+  }
+
+  /* Cache le menu par défaut sur mobile */
+  .nav {
+    display: none;
+    position: absolute;
+    top: 80px;
+    left: 0;
+    width: 100%;
+    background-color: #000000;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 20px 0;
+    gap: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.8);
+    z-index: 999;
+  }
+
+  /* CORRECTION CLEF : FORCE L'AFFICHAGE LORS DU CLIC */
+  .nav.active {
+    display: flex !important;
+  }
+
+  .nav-item a {
+    font-size: 15px;
+  }
+
+  .user-info {
+    border-left: none;
+    padding-left: 0;
+    margin-left: 0;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .login-horizontal {
+      flex-direction: column;
+      width: 100%;
+      max-width: 100%;
+  }
+  
+  .login-info,
+  .login-form {
+      padding: 30px;
+  }
+  
+  .footer {
+      padding: 20px 30px;
+  }
+}
+
+@media (max-width: 576px) {
+  .logo-text {
+    font-size: 22px !important;
+  }
+  .logo-image {
+    height: 45px !important;
+  }
+
+  /* Vidéo moins zoomée sur mobile */
+  #bg-video {
+    object-fit: contain;
+    object-position: center center;
+    background-color: #000;
+  }
+}

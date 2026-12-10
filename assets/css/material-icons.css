@@ -1,0 +1,29 @@
+/* Material Icons — police auto-hébergée (aucune dépendance CDN)
+   Source : Google Fonts, Material Icons v145 (woff2, base 128 352 octets)
+   Usage : <i class="material-icons">nom_icone</i>
+*/
+
+@font-face {
+  font-family: 'Material Icons';
+  font-style: normal;
+  font-weight: 400;
+  src: url('../fonts/material-icons.woff2') format('woff2');
+  font-display: block; /* évite le flash du texte brut ("account_circle") pendant le chargement */
+}
+
+.material-icons {
+  font-family: 'Material Icons';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-feature-settings: 'liga';
+  font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+}
